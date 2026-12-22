@@ -6,11 +6,11 @@ import module java.base;
 public record Grid(List<List<Cell>> grid)
 {
 
-   public sealed interface SearchResult
+   public sealed interface FetchResult
    {
    
-      public record Exists(int row, int column, Cell cell) implements SearchResult {}
-      public record Absent(int row, int column) implements SearchResult {}
+      public record Exists(int row, int column, Cell cell) implements FetchResult {}
+      public record Absent(int row, int column) implements FetchResult {}
       
       int row();
       int column();
