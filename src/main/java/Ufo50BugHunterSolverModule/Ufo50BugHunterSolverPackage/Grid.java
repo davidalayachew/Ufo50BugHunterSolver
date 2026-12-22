@@ -6,6 +6,17 @@ import module java.base;
 public record Grid(List<List<Cell>> grid)
 {
 
+   public sealed interface SearchResult
+   {
+   
+      public record Exists(int row, int column, Cell cell) implements SearchResult {}
+      public record Absent(int row, int column) implements SearchResult {}
+      
+      int row();
+      int column();
+   
+   }
+
    public static final int ROWS = 5;
    public static final int COLUMNS = 6;
 
@@ -42,5 +53,7 @@ public record Grid(List<List<Cell>> grid)
       grid = unmodifiableCopy;
    
    }
+
+	
 
 }
