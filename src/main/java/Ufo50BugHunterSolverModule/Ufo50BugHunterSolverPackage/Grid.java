@@ -9,9 +9,9 @@ public record Grid(List<List<Cell>> grid)
    public sealed interface FetchResult
    {
    
-      public record Exists(int row, int column, Cell cell) implements FetchResult {}
-      public record Absent(int row, int column) implements FetchResult {}
-      
+      public record InTheBounds(int row, int column, Cell cell) implements FetchResult {}
+      public record OutOfBounds(int row, int column) implements FetchResult {}
+   
       int row();
       int column();
    
@@ -24,9 +24,9 @@ public record Grid(List<List<Cell>> grid)
    {
    
       Objects.requireNonNull(grid);
-   	
+   
       grid.stream().forEach(Objects::requireNonNull);
-      
+   
       if (grid.size() != ROWS)
       {
       
@@ -35,7 +35,7 @@ public record Grid(List<List<Cell>> grid)
       }
    
       grid.stream().flatMap(List::stream).forEach(Objects::requireNonNull);
-      
+   
       if (grid.stream().mapToInt(List::size).anyMatch(size -> size != COLUMNS))
       {
       
@@ -54,6 +54,30 @@ public record Grid(List<List<Cell>> grid)
    
    }
 
-	
+   public FetchResult fetch(final int row, final int column)
+   {
+   
+      if (!Grid.isInBounds(row, column))
+      {
+      
+         return new FetchResult.OutOfBounds(row, column);
+      
+      }
+   
+      return new FetchResult.InTheBounds(row, column, this.grid().get(row).get(column));
+   
+   }
+
+   private static boolean isInBounds(final int row, final int column)
+   {
+   
+      return
+         row >= 0
+         && row < ROWS
+         && column >= 0
+         && column < COLUMNS
+         ;
+   
+   }
 
 }
