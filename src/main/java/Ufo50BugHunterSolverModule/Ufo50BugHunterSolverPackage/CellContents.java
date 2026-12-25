@@ -4,32 +4,31 @@ package Ufo50BugHunterSolverPackage;
 public sealed interface CellContents
 {
 
-   public record Vacant() implements CellContents {}
-   public record Player() implements CellContents {}
-   public record GoodEnergy(EnergyCount count) implements CellContents {}
-   public record AntiEnergy(EnergyCount count) implements CellContents {}
-   public sealed interface Enemy extends CellContents
+   public record Vacant() implements CellContents, PermitsHole, PermitsSprayed {}
+   public record Player() implements CellContents, PermitsSprayed {}
+   public record GoodEnergy(EnergyCount count) implements CellContents, PermitsSprayed {}
+   public record AntiEnergy(EnergyCount count) implements CellContents, PermitsSprayed {}
+   public static sealed interface Enemy extends CellContents
    {
    
-      public enum Type
+      public record InitialLarva() implements Enemy {}
+      public record BlueHigh(Stage stage) implements Enemy {}
+      public record BlueAnti(Stage stage) implements Enemy {}
+      public record PurpleShield(Stage stage) implements Enemy {}
+      public record PurpleHole(Stage stage) implements Enemy {}
+      public record RedSplit(Stage stage) implements Enemy {}
+      public record RedPartnerHost(Stage stage) implements Enemy {}
+      public record RedPartnerSidekick(Stage stage) implements Enemy, PermitsHole {}
+      
+      public static sealed interface Stage
       {
       
-         BLUE_HIGH,
-         BLUE_ANTI,
-         PURPLE_SHIELD,
-         PURPLE_HOLE,
-         RED_SPLIT,
-         RED_PARTNER,
-         ;
+         public record RegressedLarva() implements Stage {}
+         public record Adult1() implements Stage {}
+         public record Adult2() implements Stage {}
+         public record Egg() implements Stage {}
       
       }
-   
-      public record Larva(Type type) implements Enemy {}
-      public record Adult1(Type type) implements Enemy {}
-      public record Adult2(Type type) implements Enemy {}
-      public record Egg(Type type) implements Enemy {}
-   
-      Type type();
    
    }
 

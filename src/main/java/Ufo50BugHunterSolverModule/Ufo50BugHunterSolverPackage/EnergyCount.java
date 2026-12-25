@@ -1,12 +1,10 @@
 
 package Ufo50BugHunterSolverPackage;
 
-public enum EnergyCount
+public sealed interface EnergyCount
 {
 
-   COUNT_0,
-   COUNT_1,
-   COUNT_2,
-   ;
+   public record Count1() implements EnergyCount {}
+   public record Count2() implements EnergyCount {}
 
 }
